@@ -82,9 +82,9 @@ async function handleStatusChange(status: TicketStatus): Promise<void> {
           <span class="ticket-details__top-label">Kod zgłoszenia</span>
           <span class="ticket-details__top-value">#{{ ticket.id }}</span>
         </div>
-        <div class="ticket-details__top-item">
+        <div class="ticket-details__top-item ticket-details__top-item--subject">
           <span class="ticket-details__top-label">Temat</span>
-          <span class="ticket-details__top-value">{{ ticket.subject }}</span>
+          <span class="ticket-details__top-value ticket-details__top-value--subject">{{ ticket.subject }}</span>
         </div>
         <div class="ticket-details__top-item">
           <span class="ticket-details__top-label">Priorytet</span>
@@ -176,6 +176,10 @@ async function handleStatusChange(status: TicketStatus): Promise<void> {
     flex-direction: column;
     gap: $space-xs;
     min-width: 0;
+
+    &--subject {
+      flex: 1 1 22rem;
+    }
   }
 
   &__status-action {
@@ -202,6 +206,11 @@ async function handleStatusChange(status: TicketStatus): Promise<void> {
     white-space: nowrap;
     overflow: hidden;
     text-overflow: ellipsis;
+
+    &--subject {
+      display: block;
+      max-inline-size: 100%;
+    }
   }
 
   &__card {
